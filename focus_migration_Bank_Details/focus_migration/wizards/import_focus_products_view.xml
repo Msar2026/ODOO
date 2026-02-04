@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Import Focus Products Form View -->
+    <record id="view_import_focus_products_form" model="ir.ui.view">
+        <field name="name">import.focus.products.form</field>
+        <field name="model">import.focus.products</field>
+        <field name="arch" type="xml">
+            <form string="Import Focus Products">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <p>
+                            <strong>Instructions:</strong>
+                        </p>
+                        <ul>
+                            <li>Upload the Excel file exported from Focus containing product data.</li>
+                            <li>The file should contain columns like Code, Name, Item Description, Default Base Unit Name, etc.</li>
+                            <li>The import will create or update products in Odoo based on the Focus data.</li>
+                        </ul>
+                    </div>
+                    <group>
+                        <field name="file" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_import" string="Import" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Import Focus Products Action -->
+    <record id="action_import_focus_products" model="ir.actions.act_window">
+        <field name="name">Import Focus Products</field>
+        <field name="res_model">import.focus.products</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Import Focus Products Menu -->
+    <menuitem id="menu_import_focus_products"
+              name="Import Focus Products"
+              parent="sale.menu_product_template_action"
+              action="action_import_focus_products"
+              sequence="100"/>
+</odoo>

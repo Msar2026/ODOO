@@ -1,0 +1,198 @@
+/* Focus Invoice Report Styles */
+
+/* Header Styles */
+.o_company_logo_small {
+    max-height: 100px !important;
+}
+
+.o_company_logo_big {
+    max-height: 100px !important;
+}
+
+.invoice-details strong {
+    font-weight: bold !important;
+}
+/*.o_header_margin {*/
+/*    margin-top: -50px !important;*/
+/*}*/
+
+/* Arabic text styling */
+
+
+/* Extra bold company names */
+.o_company_logo_big + div span[t-field="company.name"],
+.o_company_logo_big + div span[t-field="company.arabic_name"] {
+    font-weight: 900 !important;
+    letter-spacing: 0.5px;
+}
+
+/* Invoice Information Styles */
+#informations {
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+}
+
+#informations .table-borderless td {
+    padding: 3px !important;
+}
+
+/* Invoice Table Styles */
+.focus-invoice-table {
+    border: 1px solid #dee2e6;
+    margin-top: 15px;
+}
+
+.focus-invoice-table th {
+    background-color: #f8f9fa !important;
+    color: #495057;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    padding: 8px !important;
+}
+
+.focus-invoice-table td {
+    padding: 8px !important;
+    vertical-align: middle;
+}
+
+/* Total Section Styles */
+.o_total td {
+    font-weight: bold;
+    border-top: 2px solid #dee2e6 !important;
+}
+
+/* Remove unwanted elements */
+.print_with_payments {
+    display: none !important;
+}
+
+/* Ensure proper spacing */
+.page {
+    padding-top: 10px;
+}
+
+/* Customer box styling */
+.customer-box {
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+/* Boxed layout specific styles */
+.o_report_layout_boxed .o_boxed_header {
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 10px;
+}
+
+/* Add more spacing to the header */
+.header.o_company_\*_layout {
+    padding-top: 30px !important;
+    margin-top: 20px !important;
+}
+
+/* Make company names extra bold */
+.row.mb8 > div > div:first-child,
+.row.mb8 > div > div:nth-child(2) {
+    font-weight: 900 !important;
+}
+
+/* Custom invoice boxes styles */
+.mt-4.mb-4 .col-6 .border {
+    border: 1px solid #dee2e6 !important;
+    border-radius: 5px !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+    height: 100% !important;
+    background-color: #f9f9f9 !important;
+    margin-bottom: 15px !important;
+}
+
+.mt-4.mb-4 .col-6 .border h4 {
+    color: white !important;
+    background-color: #A9A9A9 !important;
+    padding: 10px !important;
+    margin: -15px -15px 15px -15px !important;
+    border-radius: 5px 5px 0 0 !important;
+    font-weight: bold !important;
+    text-align: center !important;
+}
+
+.mt-4.mb-4 .col-6 .border h5 {
+    border-bottom: 1px solid #dee2e6 !important;
+    padding-bottom: 5px !important;
+    margin-bottom: 10px !important;
+    color: #4a4a4a !important;
+    font-weight: bold !important;
+}
+
+.mt-4.mb-4 .col-6 .border .row {
+    margin-bottom: 8px !important;
+}
+
+.mt-4.mb-4 .col-6 .border strong {
+    font-weight: bold !important;
+    color: #4a4a4a !important;
+}
+
+.mt-4.mb-4 .col-6 .border p {
+    color: #666 !important;
+    line-height: 1.5 !important;
+}
+
+/* Position the boxes correctly */
+.page .row.mt-4.mb-4 {
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+    clear: both !important;
+    order: -1 !important; /* Ensure it appears at the top */
+}
+
+/* Ensure proper spacing between boxes and h3 */
+.page .row.mt-4.mb-4 + h3 {
+    margin-top: 20px !important;
+}
+
+/* Fix the page layout to use flexbox for ordering */
+.page {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Ensure bold text is properly displayed only where explicitly set */
+[style*="font-weight: bold"] {
+    font-weight: 700 !important;
+}
+
+/* Bold only for specific elements */
+.border h4,
+.border strong {
+    font-weight: 700 !important;
+}
+
+/* Reset font-weight for regular field spans */
+.border span[t-field]:not([style*="font-weight: bold"]) {
+    font-weight: normal !important;
+}
+
+/* Ensure Arabic bold text is properly displayed */
+
+
+/* Apply negative margin to the article div in reports */
+.focus_custom_layout + .article,
+.o_boxed_header + .article,
+.o_report_layout_boxed .article {
+    margin-top: -25px !important;
+}
+
+/* Additional selector to ensure the style is applied */
+.o_boxed_header ~ div {
+    margin-top: -25px !important;
+}
+
+/* Hide the original information section completely */
+#informations {
+    display: none !important;
+}
+
+
+
