@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="invoice_document_inherit_l10n_sa_edi" inherit_id="l10n_sa_edi.arabic_english_invoice">
+        <xpath expr="//t[@t-set='address']" position="before">
+            <div class="row" style="page-break-inside: avoid; margin-top: 25px;">
+
+                <!-- ================= Customer Info ================= -->
+                <div class="col-6">
+                    <div class="border h-100" style="margin-left:3px; margin-right:3px; padding:0 4px;                     height:350px; max-height:350px;                     display:flex; flex-direction:column; font-size:0.9em;">
+                        <div style="flex:1; overflow:hidden;">
+                            <div class="row">
+                                <h5 style="background-color: #A9A9A9; font-weight: 700 !important;">
+                                    <span style="float: left; font-weight: bold;">Customer</span>
+                                    <span style="float: right; font-weight: bold; direction: rtl; font-family: 'Tajawal', sans-serif;">
+                                        <span>العميل</span>
+                                    </span>
+                                </h5>
+                            </div>
+
+                            <!-- Customer Information -->
+                            <div class="row" style="border-bottom: 1px solid;">
+                                <div class="col-12" style="margin-left: 4px;">
+                                    <strong style="font-weight: 700 !important; font-size: smaller;"><span t-field="o.partner_id.name"/></strong>
+                                </div>
+<!--                                <div class="col-6 text-end">-->
+<!--                                    <span style="font-weight: 700 !important; direction: rtl; font-family: 'Tajawal', 'Amiri', sans-serif; font-size: small;"><span t-field="o.partner_id.arabic_name"/></span>-->
+<!--                                </div>-->
+                            </div>
+
+                            <!--                            <div class="row">-->
+                            <!--                                <div class="col-3" style="margin-left: 4px;">-->
+                            <!--                                    <strong style="font-weight: bold; font-size: small;">Customer Country</strong>-->
+                            <!--                                </div>-->
+                            <!--                                <div class="col-3"><span style="font-size: small;" t-field="o.partner_id.country_id"/></div>-->
+                            <!--                                <div class="col-3 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;"><span t-field="o.partner_id.country_id"/></span></div>-->
+                            <!--                                <div class="col-3 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">بلد العميل</span></div>-->
+                            <!--                            </div>-->
+
+                            <div class="row">
+                                <div class="col-3" style="margin-left: 4px;">
+                                    <strong style="font-weight: bold; font-size: small;">VAT/CR No.</strong>
+                                </div>
+                                <div class="col-5"><span style="font-size: small;" t-field="o.partner_id.vat"/></div>
+<!--                                <div class="col-3 text-end"><span style="font-family: 'Tajawal', sans-serif; font-size: small;"><span t-field="o.partner_id.l10n_sa_additional_identification_number"/></span></div>-->
+                                <div class="col-4 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">الرقم الضريبي/س.ت</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4" style="margin-left: 4px;">
+                                    <strong style="font-weight: bold; font-size: small;">Contact No</strong>
+                                </div>
+                                <div class="col-3"><span style="font-size: small;" t-field="o.partner_id.mobile"/></div>
+<!--                                <div class="col-3 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;"><span t-field="o.partner_id.phone"/></span></div>-->
+                                <div class="col-5 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">رقم التواصل</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-3" style="margin-left: 4px;">
+                                    <strong style="font-weight: bold; font-size: small;">Building No</strong>
+                                </div>
+                                <div class="col-6"><span style="font-size: small;" t-field="o.partner_id.l10n_sa_edi_building_number"/></div>
+                                <div class="col-3 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">رقم المبنى</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-3" style="margin-left: 4px;">
+                                    <strong style="font-weight: bold; font-size: small;">City</strong>
+                                </div>
+                                <div class="col-6"><span style="font-size: small;" t-field="o.partner_id.city"/></div>
+                                <div class="col-3 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">المدينة</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4" style="margin-left: 4px;">
+                                    <strong style="font-weight: bold; font-size: small;">Postal Code</strong>
+                                </div>
+                                <div class="col-3"><span style="font-size: small;" t-field="o.partner_id.zip"/></div>
+                                <div class="col-5 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">الرمز البريدي</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4"><strong style="font-weight: bold; font-size: small; margin-left: 4px;">Country</strong></div>
+                                <div class="col-6">
+                                    <span style="font-size: small;" t-field="o.partner_id.country_id.name"/>
+                                    <!--                                    - -->
+                                    <!--                                    <span style="font-size: small;" t-field="o.partner_id.street"/> - -->
+                                    <!--                                    <span style="font-size: small;" t-field="o.partner_id.street2"/>-->
+                                </div>
+                                <div class="col-2 text-end"><strong style="direction: rtl; font-family: 'Tajawal', sans-serif; font-weight: bold; font-size: small;">البلد</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= Seller Info ================= -->
+                <div class="col-6">
+                    <div class="border h-100" style="margin-left:3px; margin-right:3px; padding:0 4px;                     height:350px; max-height:350px;                     display:flex; flex-direction:column; font-size:0.9em;">
+                        <div style="flex:1; overflow:hidden;">
+                            <h5 style="background-color: #A9A9A9; font-weight: 700 !important;">
+                                <span>Seller</span>
+                                <span style="float: right; font-weight: bold; direction: rtl; font-family: 'Tajawal', sans-serif;">
+                                    <span>المورد</span>
+                                </span>
+                            </h5>
+
+                            <div class="row" style="border-bottom: 1px solid;">
+                                <div class="col-6" style="margin-left: 4px;">
+                                    <strong style="font-weight: 700 !important; font-size: 13px;"><span t-field="o.company_id.name"/></strong>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <span style="font-weight: 700 !important; direction: rtl; font-family: 'Tajawal', 'Amiri', sans-serif; font-size: 13px;"><span t-field="o.company_id.arabic_name"/></span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-2" style="margin-left: 3px;"><strong style="font-weight: bold; font-size: small;">VAT/CR No.</strong></div>
+                                <div class="col-4"><span style="font-size: small;" t-field="o.company_id.vat"/></div>
+                                <div class="col-3 text-end"><span style="font-family: 'Tajawal', sans-serif; font-size: small;"><span t-field="o.company_id.cr_number"/></span></div>
+                                <div class="col-3 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: 12px;">الرقم الضريبي/س.ت</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4" style="margin-left: 4px;"><strong style="font-weight: bold; font-size: small;">Contact No</strong></div>
+                                <div class="col-3"><span style="font-size: small;" t-field="o.company_id.mobile"/></div>
+                                <div class="col-5 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">رقم التواصل</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4" style="margin-left: 4px;"><strong style="font-weight: bold; font-size: small;">Building No</strong></div>
+                                <div class="col-3"><span style="font-size: small;" t-field="o.partner_id.l10n_sa_edi_building_number"/></div>
+                                <div class="col-5 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">رقم المبنى</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4" style="margin-left: 4px;"><strong style="font-weight: bold; font-size: small;">City</strong></div>
+                                <div class="col-3"><span style="font-size: small;" t-field="o.company_id.city"/></div>
+<!--                                <div class="col-3 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;"><span t-field="o.company_id.city"/></span></div>-->
+                                <div class="col-5 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">المدينة</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4" style="margin-left: 4px;"><strong style="font-weight: bold; font-size: small;">Postal Code</strong></div>
+                                <div class="col-3"><span style="font-size: small;" t-field="o.company_id.zip"/></div>
+<!--                                <div class="col-3 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;"><span t-field="o.company_id.zip"/></span></div>-->
+                                <div class="col-5 text-end"><span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">الرمز البريدي</span></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-4"><strong style="font-weight: bold; font-size: small; margin-left: 4px;">Country</strong></div>
+                                <div class="col-6">
+                                    <span style="font-size: small;" t-field="o.company_id.country_id.name"/>
+                                    <!--                                    - -->
+                                    <!--                                    <span style="font-size: small;" t-field="o.company_id.street"/> - -->
+                                    <!--                                    <span style="font-size: small;" t-field="o.company_id.street2"/>-->
+                                </div>
+<!--                                <div class="col-5">-->
+                                    <!-- Arabic street optional -->
+<!--                                </div>-->
+                                <div class="col-2 text-end"><strong style="direction: rtl; font-family: 'Tajawal', sans-serif; font-weight: bold; font-size: small;">البلد</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="page-break-inside: avoid; margin-top: 25px;">
+                <div class="col-6">
+                    <div class="border h-100" style="margin-left: 3px; margin-right: 3px; padding: 0 4px; overflow: hidden;">
+                        <div class="row">
+                            <h5 style="background-color: #A9A9A9; font-weight: 700 !important;">
+                                <span style="float: left; font-weight: bold;">
+                                    Delivery Details
+                                </span>
+                                <span style="float: right; font-weight: bold; direction: rtl; font-family: 'Tajawal', sans-serif;">
+                                    <span>
+                                        عنوان التسليم
+                                    </span>
+                                </span>
+                            </h5>
+                        </div>
+
+                        <!-- Customer Information -->
+                        <div class="row">
+                            <div class="col-2" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Receiver</strong>
+                            </div>
+                            <div class="col-8" style="margin-left: 4px;">
+                                <strong style="font-weight: 700 !important; font-size: small;"><span t-field="o.partner_shipping_id.name"/></strong>
+                            </div>
+                            <div class="col-2 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">اسم المستلم</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-3" style="margin-left: 3px;">
+                                <strong style="font-weight: bold; font-size: small;">Contact Details</strong>
+                            </div>
+                            <div class="col-6">
+                                <span style="font-size: small;" t-field="o.partner_shipping_id.email"/>
+                            </div>
+                            <div class="col-3 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: smaller;">معلومات التواصل</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Payment Terms</strong>
+                            </div>
+                            <div class="col-4">
+                                <span style="font-size: small;" t-field="o.invoice_payment_term_id"/>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">شروط الدفع</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Delivery Method</strong>
+                            </div>
+                            <div class="col-3">
+                                <span style="font-size: small;" t-field="o.invoice_incoterm_id"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">طريقة الشحن</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Delivery Terms</strong>
+                            </div>
+                            <div class="col-3">
+                                <span style="font-size: small;" t-field="o.invoice_incoterm_id"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">شروط الشحن</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Delivery Location</strong>
+                            </div>
+                            <div class="col-3">
+                                <span style="font-size: small;" t-field="o.incoterm_location"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">مكان التوريد</span>
+                            </div>
+                        </div>
+
+                        <!--                        <div class="row">-->
+                        <!--                            <div class="col-3" style="margin-left: 4px;">-->
+                        <!--                                <strong style="font-weight: bold; font-size: small;">Ship To</strong>-->
+                        <!--                            </div>-->
+                        <!--                            <div class="col-6">-->
+                        <!--                                <span style="font-size: small;" t-field="o.partner_shipping_id.country_id"/>-->
+                        <!--                            </div>-->
+                        <!--                            <div class="col-3 text-end">-->
+                        <!--                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">يتم شحنها إلى</span>-->
+                        <!--                            </div>-->
+                        <!--                        </div>-->
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="border h-100" style="margin-left: 3px; margin-right: 3px; padding: 0 4px; overflow: hidden;">
+                        <h5 style="background-color: #A9A9A9; font-weight: 700 !important;">
+                            <span>
+                                Invoice Details
+                            </span>
+                            <span style="float: right; font-weight: bold; direction: rtl; font-family: 'Tajawal', sans-serif;">
+                                <span>
+                                    بيانات الفاتورة
+                                </span>
+                            </span>
+                        </h5>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Invoice Ref No</strong>
+                            </div>
+                            <div class="col-4">
+                                <span style="margin-center: font-size: small;" t-field="o.name"/>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">رقم الفاتورة المرجعي</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Invoice Date</strong>
+                            </div>
+                            <div class="col-3">
+                                <span style="margin-center; font-size: small;" t-field="o.invoice_date"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">تاريخ الفاتورة</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Delivery Date</strong>
+                            </div>
+                            <div class="col-3">
+                                <span style="font-size: small;" t-field="o.delivery_date"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">تاريخ التوريد</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Cust. P.O Ref. No.</strong>
+                            </div>
+                            <div class="col-3">
+                                <span style="font-size: small;" t-field="o.customer_po_no"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">رقم التعميد/ الاتفاقية</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Invoice Currency</strong>
+                            </div>
+                            <div class="col-3">
+                                <span style="font-size: small;" t-field="o.currency_id"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">عملة الفاتورة</span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4" style="margin-left: 4px;">
+                                <strong style="font-weight: bold; font-size: small;">Sales Order No</strong>
+                            </div>
+                            <div class="col-3">
+                                <t t-set="sale_orders">
+                                <t t-esc="                                     ', '.join(                                       list(                                         set(                                           line.sale_line_ids and line.sale_line_ids[0].order_id.name or ''                                           for line in o.invoice_line_ids if line.sale_line_ids                                         )                                       )                                     ) if any(line.sale_line_ids for line in o.invoice_line_ids) else (o.invoice_origin or '')                                   "/>
+                                </t>
+                                <span style="font-size: small;" t-esc="sale_orders"/>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;">رقم أمر الطلب</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-set='address']" position="replace"/>
+        <xpath expr="//div[hasclass('page')]//h3" position="replace"/>
+        <xpath expr="//table[hasclass('o_has_total_table')]" position="replace">
+            <div class="mt-4">
+                <table class="o_has_total_table table o_main_table" name="invoice_line_table" style="border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <th style="background-color: #223A5E; color: white; width: 25px; font-size: small;">No.</th>
+                            <th style="background-color: #223A5E; color: white; width: 240px; font-size: small;">Description الوصف</th>
+                            <th style="background-color: #223A5E; color: white; font-size: small;">Qty الكمية</th>
+                            <th style="background-color: #223A5E; color: white; font-size: small;">Unit Price سعر الوحدة</th>
+                            <th style="background-color: #223A5E; color: white; font-size: small;">Disc. الخصم</th>
+                            <th style="background-color: #223A5E; color: white; font-size: small;">Amt. Excl. VAT المبلغ قبل الضريبة</th>
+                            <th style="background-color: #223A5E; color: white; font-size: small;">VAT % الضريبة %</th>
+                            <th style="background-color: #223A5E; color: white; font-size: small;">VAT Amount مبلغ الضريبة</th>
+                            <th style="background-color: #223A5E; color: white; font-size: small;">Total Inc. VAT المجموع شامل الضريبة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="o.invoice_line_ids" t-as="line">
+                            <tr t-if="line.display_type == 'product'">
+                                <td style="width: 25px; font-size: small;"><span t-field="line.so_line_number"/></td>
+                                <!--<td style="width: 240px; font-size: small;"><span t-field="line.name"/></td>-->
+
+
+
+                                <td style="width: 240px; font-size: small;">
+                                    <!-- English product name -->
+                                    <span t-field="line.product_id" t-options="{'display_name': True}"/><br/>
+                                    <!-- Arabic product name -->
+                                    <span t-if="line.product_id" style="direction: rtl; font-family: 'Tajawal', 'Amiri', sans-serif;" t-esc="line.product_id.with_context(lang='ar_001').display_name"/>
+                                </td>
+
+                                <td class="text-right" style="font-size: small;"><span t-field="line.quantity"/></td>
+                                <td class="text-right" style="font-size: small;"><span t-field="line.price_unit" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 2}"/></td>
+                                <td class="text-right" style="font-size: small;"><span t-field="line.discount" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 2}"/>%</td>
+                                <td class="text-right" style="font-size: small;"><span t-esc="line.price_subtotal" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 2}"/></td>
+                                <td class="text-right" style="font-size: small;">
+                                    <t t-foreach="line.tax_ids" t-as="tax">
+                                        <span t-esc="tax.amount"/>%
+                                    </t>
+                                </td>
+                                <td class="text-right" style="font-size: small;">
+                                    <span t-esc="line.price_total - line.price_subtotal" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 2}"/>
+                                </td>
+                                <td class="text-right" style="font-size: small;"><span t-esc="line.price_total" t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 2}"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('clearfix')]" position="attributes">
+            <attribute name="class">clearfix pt-4 pb-3 d-none</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('mb-2')]" position="replace"/>
+        <xpath expr="//p[@name='payment_communication']" position="replace"/>
+        <xpath expr="//div[@name='payment_communication']" position="replace"/>
+        <xpath expr="//p[@name='payment_term']" position="replace"/>
+        <xpath expr="//p[@name='comment']" position="replace"/>
+        <xpath expr="//p[@name='note']" position="replace"/>
+        <xpath expr="//p[@name='incoterm']" position="replace"/>
+
+        <xpath expr="//div[@name='incoterm']" position="after">
+            <div class="row">
+                <div class="col-7">
+                    <table style="font-size: small; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th style="text-align: left; padding: 5px; background-color: #A9A9A9; font-weight: 700 !important; border-right: 1px solid #A9A9A9; border-bottom: none; width: 120px;">Bank Details</th>
+                                <th colspan="2" style="                                         background-color: #A9A9A9;                                         border-left: 1px solid #A9A9A9;                                         border-right: 1px solid #A9A9A9;                                         border-top: none;                                         border-bottom: none;                                         font-weight: 700 !important;                                     "/>
+                                <th style="text-align: right; padding: 5px; width: 100px; background-color: #A9A9A9; font-weight: 700 !important; border-bottom: none;">تفاصيل البنك</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Beneficiary Name:</strong></td>
+                                <td style="padding: 5px;" colspan="2"><span class="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: small;" t-field="o.company_id.arabic_name"/><br/><span t-field="o.company_id.name"/></td>
+                                <td style="text-align: right; padding: 5px;"><strong>اسم المستفيد</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Bank Name:</strong></td>
+                                <td colspan="2" style="padding: 5px;"><span t-field="o.company_id.bank_name"/></td>
+                                <td style="text-align: right; padding: 5px;"><strong>اسم البنك</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Account No:</strong></td>
+                                <td colspan="2" style="padding: 5px;"><span t-field="o.company_id.bank_account_no"/></td>
+                                <td style="text-align: right;padding: 5px;"><strong>رقم الحساب</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>IBAN No:</strong></td>
+                                <td colspan="2" style="padding: 5px;"><span t-field="o.company_id.bank_iban"/></td>
+                                <td style="text-align: right; padding: 5px;"><strong>رقم ألأيبان</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Swift Code:</strong></td>
+                                <td colspan="2" style="padding: 5px;"><span t-field="o.company_id.bank_swift"/></td>
+                                <td style="text-align: right; padding: 5px;"><strong>رمز السويفت</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Country:</strong></td>
+                                <td colspan="2" style="padding: 5px;"><span t-field="o.company_id.country_id.name"/></td>
+                                <td style="text-align: right;padding: 5px;"><strong>البلد</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="col-5">
+                    <table style="font-size: small; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th style="text-align: left; padding: 5px; background-color: #A9A9A9; font-weight: 700 !important; border-right: 1px solid #A9A9A9; border-bottom: none;">Summary</th>
+                                    <th style="                                         background-color: #A9A9A9;                                         border-left: 1px solid #A9A9A9;                                         border-right: 1px solid #A9A9A9;                                         border-top: none;                                         border-bottom: none;                                         font-weight: 700 !important;                                     "/>
+
+                                    <!-- Third <th> with left and right border only -->
+                                    <th style="                                         background-color: #A9A9A9;                                         border-left: 1px solid #A9A9A9;                                         border-right: 1px solid #A9A9A9;                                         border-top: none;                                         border-bottom: none;                                         font-weight: 700 !important;                                     "/>
+                                <th style="text-align: right; padding: 5px; background-color: #A9A9A9; font-weight: 700 !important; border-bottom: none;">الملخص</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Total Discount:</strong></td>
+                                <td style="padding: 5px;">
+                                    <span t-esc="sum(line.quantity * line.price_unit * line.discount / 100 for line in o.invoice_line_ids)"/> SAR
+                                </td>
+                                <td/>
+                                <td style="text-align: right; padding: 5px;"><strong>مجموع الخصم</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>Amount After Discount:</strong></td>
+                                <td style="padding: 5px;">
+                                    <span t-esc="o.amount_untaxed"/> SAR
+                                </td>
+                                <td/>
+                                <td style="text-align: right; padding: 5px;"><strong>المبلغ بعد الخصم</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px;"><strong>VAT Amount:</strong></td>
+                                <td style="padding: 5px;">
+                                    <span t-esc="o.amount_tax"/> SAR
+                                </td>
+                                <td/>
+                                <td style="text-align: right;padding: 5px;"><strong>مبلغ الضريبة</strong></td>
+                            </tr>
+                            <tr style="font-size: 16px; font-weight: bold;">
+                                <td style="padding: 5px;"><strong>Total Inc. VAT:</strong></td>
+                                <td style="padding: 5px;">
+                                    <span t-esc="o.amount_total"/> SAR
+                                </td>
+                                <td/>
+                                <td style="text-align: right; padding: 5px;"><strong>المجموع شامل الضريبة</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <br/>
+            <table style="width: 100%; border: 1px solid black;">
+                <tr>
+                    <td style="text-align: center; font-weight: 700;">
+                        <span t-out="o._num2words(o.amount_total, 'en_US')"/>
+                        <span t-out="o._num2words(o.amount_total, 'ar_001')"/>
+                    </td>
+                </tr>
+            </table>
+
+            <br/>
+            <!--<p class="col-6 me-3">-->
+            <!--    <img t-if="o.l10n_sa_qr_code_str" style="display:block;" t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', quote_plus(o.l10n_sa_qr_code_str), 150, 150)"/>-->
+            <!--</p>-->
+
+<t t-if="o.l10n_sa_qr_code_img">
+    <img t-att-src="'data:image/png;base64,%s' % o.l10n_sa_qr_code_img.decode('utf-8')" style="width:150px; height:150px;"/>
+</t>
+
+
+            <!-- Bank Details -->
+            <!--            <div class="row text-center">-->
+            <!--                <div class="col-4">-->
+            <!--                    <strong>Prepared By:</strong><br/>-->
+            <!--                    <span t-field="o.prepare_user_id"/>-->
+            <!--                </div>-->
+            <!--                <div class="col-4">-->
+            <!--                    <strong>Salesman:</strong><br/>-->
+            <!--                    <span t-field="o.invoice_user_id"/>-->
+            <!--                </div>-->
+            <!--                <div class="col-4">-->
+            <!--                    <strong>Authorise By:</strong><br/>-->
+            <!--                    <span t-field="o.authorise_user_id"/>-->
+            <!--                </div>-->
+            <!--            </div>-->
+        </xpath>
+
+        <xpath expr="//div[@name='incoterm']" position="replace"/>
+    </template>
+</odoo>

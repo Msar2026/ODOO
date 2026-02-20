@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Product Template Form View -->
+    <record id="product_template_form_view_inherit_focus" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.focus</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Focus Data" name="focus_data">
+                    <group>
+                        <group>
+                            <field name="focus_code"/>
+                            <field name="focus_item_description"/>
+                            <field name="focus_customer_part_no"/>
+                            <field name="focus_base_unit"/>
+                            <field name="focus_vendor_part_no"/>
+                            <field name="focus_stock_no"/>
+                            <field name="focus_category"/>
+                        </group>
+                        <group>
+                            <field name="focus_vendor"/>
+                            <field name="focus_bin_name"/>
+                            <field name="focus_mfr"/>
+                            <field name="focus_serial_no"/>
+                            <field name="focus_manufacturer"/>
+                            <field name="focus_sub_category"/>
+                        </group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <!-- Add Focus Code to Product Tree View -->
+    <record id="product_template_tree_view_inherit_focus" model="ir.ui.view">
+        <field name="name">product.template.tree.inherit.focus</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="focus_code" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Add Focus Code to Product Search View -->
+    <record id="product_template_search_view_inherit_focus" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.focus</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="focus_code"/>
+                <field name="focus_category"/>
+                <field name="focus_vendor"/>
+            </field>
+        </field>
+    </record>
+</odoo>

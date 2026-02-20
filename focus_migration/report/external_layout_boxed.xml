@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="msar_external_layout_boxed" inherit_id="web.external_layout_boxed">
+        <xpath expr="//div[contains(@class, 'o_footer_content')]" position="replace">
+            <div class="o_footer_content row border-top pt-2"
+                 t-if="o and o._name not in ['sale.order', 'purchase.order', 'stock.picking']">
+                <div class="col-12 text-center">
+                    <span t-field="company.report_footer"/>
+                </div>
+                <!--                <span t-if="report_type == 'pdf'" class="text-muted">Page <span class="page"/> / <span class="topage"/></span>-->
+            </div>
+        </xpath>
+        <xpath expr="//div[contains(@class, 'row mb8')]" position="replace">
+            <div class="row mb8">
+                <div class="col-4" t-if="o and o._name == 'sale.order'">
+                    <img t-if="company.logo" class="o_company_logo_big" t-att-src="image_data_uri(company.logo)"
+                         alt="Logo"/>
+                </div>
+                <div class="col-8 text-end" t-if="o and o._name == 'sale.order'">
+                    <div style="font-size: 15px; line-height: 1.2;">
+                        <!--                        <span t-field="company.name" style="font-weight: 900;"/>-->
+                        <div t-if="company.street">
+                            <span>PO BOX<span t-field="company.po_box"/>,
+                                <span t-field="company.city"/>
+                                <span t-field="company.zip"/>, Saudi Arabia
+                            </span>
+                        </div>
+                        <div>
+                            <span>Tel:
+                                <span t-field="company.phone"/>
+                                - Fax:
+                                <span t-field="company.fax"/>
+                            </span>
+                        </div>
+                        <div>
+                            <span>Email:
+                                <span t-field="company.email"/>
+                                -
+                                <span t-field="company.website"/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Purchase Order Header -->
+                <div class="col-4" t-if="o and o._name == 'purchase.order'">
+                    <img t-if="company.logo" class="o_company_logo_big" t-att-src="image_data_uri(company.logo)"
+                         alt="Logo"/>
+                </div>
+                <div class="col-8 text-end" t-if="o and o._name == 'purchase.order'">
+                    <div style="font-size: 15px; line-height: 1.2;">
+                        <div t-if="company.street">
+                            <span>PO BOX<span t-field="company.po_box"/>,
+                                <span t-field="company.city"/>
+                                <span t-field="company.zip"/>, Saudi Arabia
+                            </span>
+                        </div>
+                        <div>
+                            <span>Tel:
+                                <span t-field="company.phone"/>
+                                - Fax:
+                                <span t-field="company.fax"/>
+                            </span>
+                        </div>
+                        <div>
+                            <span>Email:
+                                <span t-field="company.email"/>
+                                -
+                                <span t-field="company.website"/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Delivery Order Header -->
+                <div class="col-4" t-if="o and o._name == 'stock.picking'">
+                    <img t-if="company.logo" class="o_company_logo_big" t-att-src="image_data_uri(company.logo)"
+                         alt="Logo"/>
+                </div>
+                <div class="col-8 text-end" t-if="o and o._name == 'stock.picking'">
+                    <div style="font-size: 15px; line-height: 1.2;">
+                        <div t-if="company.street">
+                            <span>PO BOX<span t-field="company.po_box"/>,
+                                <span t-field="company.city"/>
+                                <span t-field="company.zip"/>, Saudi Arabia
+                            </span>
+                        </div>
+                        <div>
+                            <span>Tel:
+                                <span t-field="company.phone"/>
+                                - Fax:
+                                <span t-field="company.fax"/>
+                            </span>
+                        </div>
+                        <div>
+                            <span>Email:
+                                <span t-field="company.email"/>
+                                -
+                                <span t-field="company.website"/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Invoice Header -->
+                <div class="col-4" t-if="o and o._name == 'account.move'">
+                    <img t-if="company.logo" class="o_company_logo_big" t-att-src="image_data_uri(company.logo)"
+                         alt="Logo"/>
+                </div>
+                <div class="col-8 text-end mb4" t-if="o and o._name == 'account.move'">
+                    <div class="row" style="align-items:center;">
+
+                        <!-- Titles -->
+                        <div class="col-8 text-end">
+                            <h1>
+                                <p style="font-size: 2em; font-weight: bold;">TAX INVOICE</p>
+                                <p style="direction: rtl; font-family: 'Tajawal', sans-serif; font-size: 2em; font-weight: bold;">
+                                    فاتورة ضريبية
+                                </p>
+                            </h1>
+                        </div>
+
+                        <!-- QR Code -->
+                        <div class="col-4 text-end">
+                            <t t-if="o.l10n_sa_qr_code_img">
+                                <img t-if="o._l10n_sa_is_legal() and o.l10n_sa_qr_code_str"
+                                     class="d-block"
+                                     t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', quote_plus(o.l10n_sa_qr_code_str), 200, 200)"/>
+<!--                                <img t-att-src="'data:image/png;base64,%s' % o.l10n_sa_qr_code_img.decode('utf-8')"-->
+<!--                                     style="width:120px; height:120px;"/>-->
+                            </t>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

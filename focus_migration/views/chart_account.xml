@@ -1,0 +1,23 @@
+<odoo>
+    <data>
+        <record id="view_account_account_form_inherit_bank" model="ir.ui.view">
+            <field name="name">account.account.form.bank</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='group_id']" position="after">
+<!--                    <field name="bank_name"/>-->
+                    <field name="account_number"/>
+                    <field name="iban_number"/>
+                    <field name="swift_code"/>
+                    <field name="bank_country"/>
+                </xpath>
+                <xpath expr="//field[@name='currency_id']" position="before">
+                    <field name="is_bank"/>
+
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_move_form_inherit_focus" model="ir.ui.view">
+            <field name="name">account.move.form.inherit.focus</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_reference']" position="after">
+                    <field name="customer_po_no" invisible="move_type not in ('out_invoice', 'out_refund')"/>
+                    <field name="customer_po_date" invisible="move_type not in ('out_invoice', 'out_refund')"/>
+                    <field name="l10n_sa_qr_code_img" invisible="1"/>
+                </xpath>
+                <xpath expr="//button[@name='action_post'][2]" position="replace">
+                    <button name="button_confirm" string="Confirm" class="oe_highlight" type="object" groups="account.group_account_invoice" data-hotkey="q" invisible="move_type == 'entry' or state not in ['draft','to_approve']"/>
+                    <button name="button_send_back" string="Send Back" class="oe_highlight" type="object" groups="account.group_account_invoice" data-hotkey="q" invisible="move_type == 'entry' or state not in ['to_approve']"/>
+                </xpath>
+                <xpath expr="//group[@id='header_left_group']" position="inside">
+                    <field name="department_id" options="{'no_create': 1}" readonly="state != 'draft'" invisible="move_type == 'entry'" required="state == 'draft'" force_save="1"/>
+                </xpath>
+                <xpath expr="//group[@name='sale_info_group']//field[@name='delivery_date']" position="after">
+                    <field name="prepare_user_id" options="{'no_create': 1}" readonly="state != 'draft'" force_save="1"/>
+                    <field name="authorise_user_id" options="{'no_create': 1}" readonly="state != 'to_approve'" force_save="1"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_line_ids']/list//field[@name='product_id']" position="before">
+                    <field name="so_line_number" readonly="1" force_save="1" style="max-width: 44px !important; min-width: 30px !important; width: 30px !important;"/>
+                    <field name="sale_line_ids" widget="many2many_tags" readonly="1" force_save="1" column_invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

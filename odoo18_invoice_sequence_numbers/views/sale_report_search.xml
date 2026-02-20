@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="inherit_sale_report_view_tree" model="ir.ui.view">
+        <field name="name">sale.report.view.tree.inherit</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.sale_report_view_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//list" position="inside">
+
+                <!-- Customer / Partner -->
+                <field name="partner_invoice_id"/>
+                <field name="partner_shipping_id"/>
+                <field name="payment_term_id"/>
+                <field name="journal_id"/>
+                <field name="opportunity_id"/>
+
+                <field name="incoterm"/>
+                <field name="incoterm_location"/>
+                <field name="picking_policy"/>
+
+                <!-- Sales info -->
+                <field name="commitment_date"/>
+                <field name="effective_date"/>
+                <field name="date_order"/>
+                <field name="prepare_user_id"/>
+                <field name="authorise_user_id"/>
+                <!--                <field name="purchasing_manager_id"/>-->
+                <field name="customer_po_number"/>
+
+                <!-- Project / CRM -->
+                <!--                <field name="project_id"/>-->
+                <field name="origin"/>
+                <field name="final_recipient"/>
+                <field name="delivery_status"/>
+                <field name="customer_email"/>
+
+                <!-- Logistics -->
+                <!--                <field name="warehouse_id"/>-->
+                <field name="customer_phone"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="inherit_sale_report_search_view" model="ir.ui.view">
+        <field name="name">sale.report.search.inherit.extra.fields</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+
+            <!-- Add searchable fields -->
+            <xpath expr="//search" position="inside">
+                <field name="partner_invoice_id"/>
+                <field name="partner_shipping_id"/>
+                <field name="payment_term_id"/>
+                <field name="journal_id"/>
+                <field name="opportunity_id"/>
+
+                <field name="incoterm"/>
+                <field name="picking_policy"/>
+
+                <field name="commitment_date"/>
+                <field name="effective_date"/>
+                <field name="date_order"/>
+
+                <field name="prepare_user_id"/>
+                <field name="authorise_user_id"/>
+
+                <field name="customer_po_number"/>
+                <field name="origin"/>
+                <field name="final_recipient"/>
+                <field name="delivery_status"/>
+                <field name="customer_email"/>
+                <field name="customer_phone"/>
+            </xpath>
+
+
+        </field>
+    </record>
+
+</odoo>

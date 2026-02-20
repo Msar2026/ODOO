@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+  <data>
+
+    
+    <record model="ir.ui.view" id="view_attachment_ext_form">
+      <field name="name">PDF to PDF/A Convert</field>
+      <field name="model">ir.attachment</field>
+      <field name="inherit_id" ref="base.view_attachment_form"/>
+      <field name="mode">extension</field>
+      <field name="type">form</field>
+      <field name="arch" type="xml">
+
+        <xpath expr="//form/sheet" position="before">
+            <header>
+                
+              <button 
+
+                name="action_convert_file_from_pdf_to_pdfa" 
+                type="object" icon="fa-gear"                  
+                title="It will try to convert the file form PDF to PDF/A format"
+                string="PDF -> PDF/A"
+
+                groups="base.group_no_one"
+              />   
+                
+            </header>                        
+                        
+        </xpath>  
+        
+      </field>
+      
+    </record>
+
+
+  </data>
+
+</odoo>

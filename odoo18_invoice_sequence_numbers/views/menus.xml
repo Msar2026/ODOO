@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <menuitem id="menu_in_report"
+              name="In Report"
+              action="purchase.action_purchase_order_report_all"
+              parent="stock.menu_warehouse_report"/>
+
+    <menuitem id="menu_out_report"
+              name="Out Report"
+              action="sale.action_order_report_all"
+              parent="stock.menu_warehouse_report"
+    />
+
+</odoo>

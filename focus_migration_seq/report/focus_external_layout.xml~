@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Create a custom external layout for Focus invoices based on boxed layout -->
+    <template id="focus_external_layout_boxed" inherit_id="web.external_layout_boxed">
+        <!-- Replace the row content with added spacing -->
+        <xpath expr="//div[contains(@class, 'row mb8')]" position="replace">
+            <div class="row mb8" style="margin-top: 30px; padding-top: 20px;"> <!-- Added spacing above header -->
+                <!-- Left side: Company Logo -->
+                <div class="col-4">
+                    <img t-if="company.logo" class="o_company_logo_big" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                </div>
+                <!-- Right side: Company Information -->
+                <div class="col-8 text-end mb4">
+                    <!-- Company Name in English with extra bold -->
+                    <div style="font-size: 20px; font-weight: 900; margin-bottom: 8px;">
+                        <span t-field="company.name" style="font-weight: 900;"/>
+                    </div>
+                    <!-- Company Name in Arabic with extra bold -->
+                    <div t-if="company._fields.get('arabic_name') and company.arabic_name" style="font-size: 18px; font-weight: 900; margin-bottom: 8px; direction: rtl;">
+                        <span t-field="company.arabic_name" style="font-weight: 900;"/>
+                    </div>
+                    <!-- CR and CC Numbers in English and Arabic on same line -->
+                    <div t-if="(company._fields.get('cr_number') and company.cr_number) or (company._fields.get('cc_number') and company.cc_number)" style="font-size: 14px; margin-bottom: 5px;">
+                        <div style="display: flex; justify-content: flex-end; align-items: center;">
+                            <!-- English part (left-to-right) -->
+                            <span>
+                                <t t-if="company._fields.get('cr_number') and company.cr_number">
+                                    <span>C.R.</span><span t-field="company.cr_number"/>
+                                </t>
+                                <span t-if="company._fields.get('cr_number') and company.cr_number and company._fields.get('cc_number') and company.cc_number"> - </span>
+                                <t t-if="company._fields.get('cc_number') and company.cc_number">
+                                    <span>C.C.NO.</span><span t-field="company.cc_number"/>
+                                </t>
+                            </span>
+                            <!-- Spacer -->
+                            <span style="margin: 0 10px;"></span>
+                            <!-- Arabic part (right-to-left) -->
+                            <span style="direction: rtl; font-family: 'Tajawal', 'Amiri', sans-serif;">
+                                <t t-if="company._fields.get('cr_number') and company.cr_number">
+                                    <span>س.ت:</span><span t-field="company.cr_number"/>
+                                </t>
+                                <span t-if="company._fields.get('cr_number') and company.cr_number and company._fields.get('cc_number') and company.cc_number">-</span>
+                                <t t-if="company._fields.get('cc_number') and company.cc_number">
+                                    <span>رقماشراكالغرفةالتجارية</span><span t-field="company.cc_number"/>
+                                </t>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Empty company address div to maintain structure -->
+                    <div name="company_address" class="float-end mb4">
+                        <!-- Intentionally left empty to remove default address -->
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

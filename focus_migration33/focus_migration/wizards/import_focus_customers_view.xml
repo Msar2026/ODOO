@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Import Focus Customers Form View -->
+    <record id="view_import_focus_customers_form" model="ir.ui.view">
+        <field name="name">import.focus.customers.form</field>
+        <field name="model">import.focus.customers</field>
+        <field name="arch" type="xml">
+            <form string="Import Focus Customers">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <p>
+                            <strong>Instructions:</strong>
+                        </p>
+                        <ul>
+                            <li>Upload the Excel file exported from Focus containing customer data.</li>
+                            <li>The file should contain columns like Name, Code, Street, Phone Number, TRN, VAT Number, etc.</li>
+                            <li>The import will identify customer types (AR Local, AR External, AP Local, AP External) based on the name or code.</li>
+                        </ul>
+                    </div>
+                    <group>
+                        <field name="file" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_import" string="Import" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Import Focus Customers Action -->
+    <record id="action_import_focus_customers" model="ir.actions.act_window">
+        <field name="name">Import Focus Customers</field>
+        <field name="res_model">import.focus.customers</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Import Focus Customers Menu -->
+    <menuitem id="menu_import_focus_customers"
+              name="Import Focus Customers"
+              parent="contacts.menu_contacts"
+              action="action_import_focus_customers"
+              sequence="100"/>
+</odoo>

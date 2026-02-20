@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+  <data>
+
+    
+    <record model="ir.ui.view" id="view_attachment_ext_form">
+      <field name="name">HEIV Convert</field>
+      <field name="model">ir.attachment</field>
+      <field name="inherit_id" ref="base.view_attachment_form"/>
+      <field name="mode">extension</field>
+      <field name="type">form</field>
+      <field name="arch" type="xml">
+
+        <xpath expr="//form" position="inside">
+<!--             [@id='header_form_recognizer_show'] -->
+            <header>
+              <button 
+
+                name="action_convert_heic_to_jpg" 
+                type="object" icon="fa-gear" 
+                 
+                help=""
+                string="HEIC -> JPG"
+
+              />    
+
+              <button 
+
+                name="action_what_image_type" 
+                type="object" icon="fa-gear" 
+                 
+                help=""
+                string="Imagetype?"
+
+              />    
+                
+            </header>
+            
+            
+                        
+        </xpath>  
+        
+      </field>
+      
+    </record>
+
+
+  </data>
+
+</odoo>
