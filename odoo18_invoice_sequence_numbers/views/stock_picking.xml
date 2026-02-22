@@ -1,0 +1,40 @@
+<odoo>
+    <record id="stock_view_picking_form" model="ir.ui.view">
+        <field name="name">purchase.order.view.form.inherit.extra.fields</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='origin']" position="after">
+                <!-- Vendor Info -->
+                <field name="customer_po" string="Customer Po #"/>
+
+
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="attributes">
+                <attribute name="string">Sales Order #</attribute>
+
+            </xpath>
+
+        </field>
+    </record>
+    <record id="stock_view_picking_tree" model="ir.ui.view">
+        <field name="name">purchase.order.view.tree.inherit.extra.fields</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//list" position="inside">
+                <!-- Vendor Info -->
+                <field name="customer_po" string="Customer Po #"/>
+
+
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="attributes">
+                <attribute name="string">Sales Order #</attribute>
+
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

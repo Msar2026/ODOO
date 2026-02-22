@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="invoice_document_inherit_l10n_gcc_invoice" inherit_id="l10n_gcc_invoice.arabic_english_invoice">
+        <!--        <xpath expr="//t[@t-set='information_block']" position="replace">-->
+        <!--            -->
+        <!--        </xpath>-->
+    </template>
+    <template id="invoice_document_inherit_l10n_sa_edi" inherit_id="l10n_sa_edi.arabic_english_invoice">
+        <xpath expr="//t[@t-set='address']" position="before">
+            <div class="row" style="page-break-inside: avoid; margin-top: 5px;">
+                <div class="col-6">
+                    <div class="border p-3 h-100">
+                        <h4 class="text-center mb-3" style="background-color: #A9A9A9;">
+                            <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                                Tax Invoice
+                            </span>
+                            <span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">
+                                Draft Invoice
+                            </span>
+                            <span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                                Cancelled Invoice
+                            </span>
+                            <span t-elif="o.move_type == 'out_refund' and o.state == 'posted'">
+                                Credit Note
+                            </span>
+                            <span t-elif="o.move_type == 'out_refund' and o.state == 'draft'">
+                                Draft Credit Note
+                            </span>
+                            <span t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">
+                                Cancelled Credit Note
+                            </span>
+                            <span t-elif="o.move_type == 'in_refund'">
+                                Vendor Credit Note
+                            </span>
+                            <span t-elif="o.move_type == 'in_invoice'">
+                                Vendor Bill
+                            </span>
+                        </h4>
+                        <p>This is the left box with dummy text. You can replace this with your actual content.</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="border p-3 h-100">
+                        <h4 class="text-center mb-3">Right Box</h4>
+                        <p>This is the right box with dummy text. You can replace this with your actual content.</p>
+                        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-set='address']" position="replace"/>
+
+    </template>
+</odoo>

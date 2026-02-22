@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit from the report templates to add negative margin to boxed layout -->
+    <template id="report_assets_common_inherit_focus" inherit_id="web.report_assets_common">
+        <xpath expr="//t[@t-if='layout == &quot;web.external_layout_boxed&quot;']" position="replace">
+            <t t-if="layout == 'web.external_layout_boxed'">
+                &amp;.o_report_layout_boxed {
+                    margin-top: -55px;
+                    
+                    #total .o_total td {
+                        background-color: <t t-esc='primary'/>;
+
+                        strong {
+                            color: preview-color-contrast(<t t-esc='primary'/>);
+                        }
+                    }
+                }
+            </t>
+        </xpath>
+    </template>
+</odoo>

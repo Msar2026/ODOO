@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="inherit_purchase_order_view_tree_extra_fields" model="ir.ui.view">
+        <field name="name">purchase.order.view.tree.inherit.extra.fields</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//list" position="inside">
+
+                <!-- Vendor Info -->
+                <field name="partner_ref"/>
+                <field name="supplier_order"/>
+                <field name="project_id"/>
+                <field name="origin"/>
+                <field name="incoterm_id"/>
+                <field name="incoterm_location"/>
+
+                <!-- Status / Financial -->
+                <field name="receipt_status"/>
+                <field name="invoice_status"/>
+                <field name="payment_term_id"/>
+
+                <!-- Users -->
+                <field name="prepare_user_id"/>
+                <field name="authorise_user_id"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

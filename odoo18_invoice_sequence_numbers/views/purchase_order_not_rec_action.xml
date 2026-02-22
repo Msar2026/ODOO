@@ -1,0 +1,23 @@
+<odoo>
+    <!-- Action for Pending POs -->
+    <record id="action_pending_pos" model="ir.actions.act_window">
+        <field name="name">Pending Purchase Orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('receipt_status', '=', 'pending')]</field>
+         <field name="view_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                There are no pending Purchase Orders.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu under Purchase -->
+    <menuitem
+            id="menu_pending_pos"
+            name="Pending POs"
+            parent="purchase.menu_purchase_root"
+            action="action_pending_pos"
+            sequence="20"/>l
+</odoo>

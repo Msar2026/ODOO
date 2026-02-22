@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="msar_report_saleorder_document" inherit_id="sale.report_saleorder_document">
+            <xpath expr="//t[@t-set='address']" position="replace"/>
+            <xpath expr="//t[contains(@t-if, 'partner_shipping_id') and contains(@t-if, 'partner_invoice_id')]" position="replace"/>
+            <xpath expr="//div[hasclass('page')]" position="replace">
+                <div class="page" style="margin-top: 50px; margin-bottom: 10px;">
+                    <div class="oe_structure"/>
+                    <br/>
+
+                    <!-- Quotation Heading -->
+                    <div class="row" style="margin-bottom: 20px; margin-top: -15px;">
+                        <div class="col-12 text-center">
+                            <h1 style="font-weight: 700 !important; font-size: 28px;">Quotation</h1>
+                        </div>
+                    </div>
+
+                    <!-- Customer Information and Quotation Details Section -->
+                    <div class="row" style="page-break-inside: avoid; margin-bottom: 15px;">
+                        <div class="col-6">
+                            <h5 style="background-color: #D3D3D3; padding: 5px; font-weight: 700 !important; margin-bottom: 10px; color: #000;">Customer Information</h5>
+                            <div style="padding: 5px;">
+                                <div><strong><span t-field="doc.partner_id.name"/></strong></div>
+                                <div t-if="doc.partner_id.street"><span t-field="doc.partner_id.street"/></div>
+                                <div t-if="doc.partner_id.street2"><span t-field="doc.partner_id.street2"/></div>
+                                <div t-if="doc.partner_id.city or doc.partner_id.zip">
+                                    <span t-field="doc.partner_id.city"/><span t-if="doc.partner_id.zip">, <span t-field="doc.partner_id.zip"/></span>
+                                </div>
+                                <div t-if="doc.partner_id.country_id"><span t-field="doc.partner_id.country_id.name"/></div>
+                                <div t-if="doc.partner_id.phone">Contact: <span t-field="doc.partner_id.phone"/></div>
+                                <div t-if="doc.partner_id.mobile">Mob: <span t-field="doc.partner_id.mobile"/></div>
+                                <div t-if="doc.partner_id.email">Email: <span t-field="doc.partner_id.email"/></div>
+                            </div>
+                        </div>
+                        <div class="col-1"></div>
+                        <div class="col-5">
+                            <table style="font-size: 13px; width: 100%;">
+                                <tbody>
+                                    <tr style="background-color: #D3D3D3;">
+                                        <td style="font-weight: bold; padding: 2px 5px; width: 120px; border: none;">Quotation No :</td>
+                                        <td style="padding: 2px 5px; border: none;"><span t-field="doc.name"/></td>
+                                        <td style="padding: 2px 5px; border: none;"/>
+                                        <td style="padding: 2px 5px; border: none;"/>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; padding: 2px 5px; border: none;">Issue Date :</td>
+                                        <td style="padding: 2px 5px; border: none;"><span t-field="doc.date_order" t-options='{"widget": "date"}'/></td>
+                                        <td style="font-weight: bold; padding: 2px 5px; border: none;">Exp Date :</td>
+                                        <td style="padding: 2px 5px; border: none;"><span t-field="doc.validity_date" t-options='{"widget": "date"}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; padding: 2px 5px; border: none;">Vendor No :</td>
+                                        <td style="padding: 2px 5px; border: none;"><span t-field="doc.partner_id.focus_vendor_id"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; padding: 2px 5px; border: none;">Inco Terms</td>
+                                        <td style="padding: 2px 5px; border: none;"><span t-field="doc.incoterm"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; padding: 2px 5px; border: none;">Payment Terms:</td>
+                                        <td style="padding: 2px 5px; border: none;"><span t-field="doc.payment_term_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; padding: 2px 5px; border: none;">Sales Engineer</td>
+                                        <td style="padding: 2px 5px; border: none;"><span t-field="doc.user_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: bold; padding: 2px 5px; border: none;">Currency:</td>
+                                        <td style="padding: 2px 5px; border: none;"><span t-field="doc.currency_id.name"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Customer Reference -->
+                    <div class="row" style="margin-bottom: 10px;">
+                        <div class="col-12">
+                            <div t-if="doc.customer_po_number" style="padding: 5px;">
+                                <strong>Customer Ref. No:</strong> <span t-field="doc.customer_po_number"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quotation Message -->
+                    <div class="row" style="margin-bottom: 15px;">
+                        <div class="col-12">
+                            <p style="font-weight: 700 !important;">Please go through our quotation and place the order as soon as possible.</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Lines Table -->
+                    <t t-set="lines_to_report" t-value="doc._get_order_lines_to_report()"/>
+                    <t t-set="display_discount" t-value="any(l.discount for l in lines_to_report)"/>
+
+                    <div class="oe_structure"></div>
+                    <table class="table table-bordered" style="border-collapse: collapse; width: 100%;">
+                        <thead style="display: table-row-group; background-color: #f0f0f0;">
+                            <tr>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 40px;">NO.</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 60px;">MTR#</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: left;">Description</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 60px;">QTY</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; width: 60px;">UoM</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: right; width: 90px;">U. Price</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: right; width: 70px;" t-if="display_discount">Disc.</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: right; width: 90px;">T. W/O VAT</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: right; width: 90px;">VAT Amount</th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: right; width: 90px;">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="line_num" t-value="1"/>
+                            <t t-foreach="lines_to_report" t-as="line">
+                                <t t-if="not line.display_type and line.product_type != 'combo'">
+                                    <tr>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-esc="line_num"/></td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: center;"></td>
+                                        <td style="border: 1px solid black; padding: 5px;"><span t-field="line.name"/></td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-field="line.product_uom_qty" t-options='{"widget": "integer"}'/></td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: center;"><span t-field="line.product_uom.name"/></td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line.price_unit)"/>
+                                            <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                            <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: right;" t-if="display_discount"><span t-esc="'{:,.2f}'.format(line.discount)"/></td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                            <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                            <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line.price_total - line.price_subtotal)"/>
+                                            <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                            <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                        </td>
+                                        <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                            <span t-esc="'{:,.2f}'.format(line.price_total)"/>
+                                            <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                            <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="line_num" t-value="line_num + 1"/>
+                                </t>
+                                <t t-elif="line.display_type == 'line_section' or line.product_type == 'combo'">
+                                    <tr>
+                                        <td colspan="10" style="border: 1px solid black; padding: 5px; font-weight: bold;">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-elif="line.display_type == 'line_note'">
+                                    <tr>
+                                        <td colspan="10" style="border: 1px solid black; padding: 5px; font-style: italic;">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <!-- Amount in Words and Summary -->
+                    <div class="row" style="margin-top: 20px;">
+                        <div class="col-7">
+                            <div style="padding: 10px;">
+                                <strong>Amount in Words :</strong><br/>
+                                <span t-esc="(doc.currency_id.amount_to_text(doc.amount_total) or '').title()"/>
+                            </div>
+                        </div>
+                        <div class="col-5">
+                            <table class="table table-borderless" style="width: 100%;">
+                                <tr>
+                                    <td style="padding: 3px 5px; text-align: right;"><strong>Amt. Excl. VAT</strong></td>
+                                    <td style="padding: 3px 5px; text-align: right; width: 120px;">
+                                        <span t-esc="'{:,.2f}'.format(doc.amount_untaxed)"/>
+                                        <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                        <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 3px 5px; text-align: right;"><strong>Amt After Discount</strong></td>
+                                    <td style="padding: 3px 5px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(doc.amount_untaxed)"/>
+                                        <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                        <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 3px 5px; text-align: right;"><strong>Amt.</strong></td>
+                                    <td style="padding: 3px 5px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(doc.amount_untaxed)"/>
+                                        <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                        <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 3px 5px; text-align: right;"><strong>VAT 15%</strong></td>
+                                    <td style="padding: 3px 5px; text-align: right;">
+                                        <span t-esc="'{:,.2f}'.format(doc.amount_tax)"/>
+                                        <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                        <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                    </td>
+                                </tr>
+                                <tr style="font-weight: bold;">
+                                    <td style="padding: 3px 5px; text-align: right; border-top: 1px solid black;"><strong>Total Inc. VAT</strong></td>
+                                    <td style="padding: 3px 5px; text-align: right; border-top: 1px solid black;">
+                                        <span t-esc="'{:,.2f}'.format(doc.amount_total)"/>
+                                        <span t-if="doc.currency_id.name == 'SAR'"> SAR</span>
+                                        <span t-else="" t-esc="doc.currency_id.symbol"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Conditions and Signature -->
+                    <div class="row" style="margin-top: 30px;">
+                        <div class="col-8">
+                            <h5 style="font-weight: 700 !important; color: red;">Terms &amp; Conditions</h5>
+                            <div t-if="doc.note" style="font-size: 12px;">
+                                <span t-field="doc.note"/>
+                            </div>
+                            <div t-if="not is_html_empty(doc.payment_term_id.note)" style="font-size: 12px;">
+                                <span t-field="doc.payment_term_id.note"/>
+                            </div>
+                        </div>
+                        <div class="col-4 text-end">
+                            <br/><br/><br/><br/>
+                            <div style="border-top: 1px solid black; display: inline-block; padding-top: 5px; min-width: 150px; text-align: center;">
+                                (Authorised Signatory)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prepared By -->
+                    <div class="row" style="margin-top: 40px;">
+                        <div class="col-12">
+                            <div style="padding: 5px;">
+                                <strong>Prepared by:</strong> <span t-field="doc.prepare_user_id.name"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thank You Message -->
+                    <div class="row text-center" style="margin-top: 20px;">
+                        <div class="col-12">
+                            <h4 style="font-weight: 700 !important; background-color: #D3D3D3; padding: 10px;">THANK YOU FOR YOUR BUSINESS</h4>
+                        </div>
+                    </div>
+
+                    <div class="oe_structure"></div>
+                </div>
+            </xpath>
+        </template>
+    </data>
+</odoo>

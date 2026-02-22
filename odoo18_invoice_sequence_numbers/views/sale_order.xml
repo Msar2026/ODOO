@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="inherit_sale_order_form_narration" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.narration</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add narration below 'Note' section -->
+            <xpath expr="//field[@name='note']" position="after">
+                <field name="narration"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="inherit_sale_order_list_upload_extra_fields" model="ir.ui.view">
+        <field name="name">sale.order.list.upload.inherit.extra.fields</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_list_upload"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//list" position="inside">
+
+                <!-- Partners -->
+                <field name="partner_invoice_id"/>
+                <field name="partner_shipping_id"/>
+                <field name="narration"/>
+
+                <!-- Customer Info -->
+                <field name="customer_email"/>
+                <field name="customer_phone"/>
+                <field name="customer_po_number"/>
+
+                <!-- Financial -->
+                <field name="payment_term_id"/>
+                <field name="journal_id"/>
+
+                <!-- Sales / CRM -->
+                <field name="opportunity_id"/>
+                <field name="origin"/>
+
+                <!-- Logistics -->
+                <field name="incoterm"/>
+                <field name="incoterm_location"/>
+                <field name="picking_policy"/>
+                <field name="delivery_status"/>
+                <field name="final_recipient"/>
+
+                <!-- Dates -->
+                <field name="date_order"/>
+                <field name="commitment_date"/>
+                <field name="effective_date"/>
+
+                <!-- Internal -->
+                <field name="prepare_user_id"/>
+                <field name="authorise_user_id"/>
+
+                <!-- Optional (only if exists) -->
+                <!-- <field name="department_id"/> -->
+
+            </xpath>
+
+        </field>
+    </record>
+    <record id="inherit_sale_order_search_extra_fields" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.extra.fields</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_sale"/>
+        <field name="arch" type="xml">
+
+            <!-- Add fields to search -->
+            <xpath expr="//search" position="inside">
+
+                <!-- Partners -->
+                <field name="partner_invoice_id"/>
+                <field name="partner_shipping_id"/>
+                <field name="narration"/>
+
+                <!-- Customer Info -->
+                <field name="customer_email"/>
+                <field name="customer_phone"/>
+                <field name="customer_po_number"/>
+
+                <!-- Financial -->
+                <field name="payment_term_id"/>
+                <field name="journal_id"/>
+
+                <!-- Sales / CRM -->
+                <field name="opportunity_id"/>
+                <field name="origin"/>
+
+                <!-- Logistics -->
+                <field name="incoterm"/>
+                <field name="incoterm_location"/>
+                <field name="picking_policy"/>
+                <field name="delivery_status"/>
+                <field name="final_recipient"/>
+
+                <!-- Dates -->
+                <field name="date_order"/>
+                <field name="commitment_date"/>
+                <field name="effective_date"/>
+
+                <!-- Internal -->
+                <field name="prepare_user_id"/>
+                <field name="authorise_user_id"/>
+
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
