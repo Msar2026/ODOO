@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
 {
-    'name': 'Focus Migration',
+    'name': 'Focus Migration 1',
     'version': '18.0.1.4.1',
     'category': 'Tools',
     'author': 'Adil Akbar',
-    'summary': 'Focus Migration Tools',
+    'summary': 'Focus Migration',
     'description': """
         This module allows importing data from Focus to Odoo.
         It provides wizards to import customers and products from Excel files.
@@ -26,9 +26,11 @@
         'wizards/import_focus_customers_view.xml',
         'wizards/import_focus_products_view.xml',
         'report/external_layout_boxed.xml',
-        'report/report_invoice.xml',
+        'report/report_invoice_2.xml',
         'report/report_sale_order.xml',
         'report/report_delivery_order.xml',
+        'report/report_invoice.xml',
+        'report/invoice_report_action.xml',
     ],
     'assets': {
         'web.report_assets_common': [
