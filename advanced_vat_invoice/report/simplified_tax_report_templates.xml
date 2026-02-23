@@ -26,7 +26,10 @@
                         </div>
 
                         <div style="float:right !important;">
-                            <img t-attf-src="data:image/png;base64, {{doc.qr}}"/>
+                            <t t-if="doc.l10n_sa_qr_code_img">
+                                <img t-att-src="'data:image/png;base64,%s' % doc.l10n_sa_qr_code_img.decode('utf-8')"
+                                     style="width:120px; height:120px;"/>
+                            </t>
                         </div>
                     </div>
                     <br/>
